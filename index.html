@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Speed Dating</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #1a202c;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #718096;
+      margin-bottom: 40px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 700px;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    .category-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 20px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    .category-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    .category-btn.active {
+      outline: 4px solid #1a202c;
+      outline-offset: 2px;
+    }
+
+    .category-btn .icon {
+      font-size: 2rem;
+    }
+
+    .btn-formal   { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .btn-social   { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .btn-nerdy    { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .btn-working  { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .cards-container {
+      display: none;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .cards-container.visible {
+      display: block;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      animation: fadeIn 0.3s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a0aec0;
+    }
+
+    .card-question {
+      font-size: 1.05rem;
+      color: #2d3748;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .card-accent {
+      height: 4px;
+      border-radius: 2px;
+      margin-top: auto;
+    }
+
+    .accent-formal  { background: linear-gradient(90deg, #667eea, #764ba2); }
+    .accent-social  { background: linear-gradient(90deg, #f093fb, #f5576c); }
+    .accent-nerdy   { background: linear-gradient(90deg, #4facfe, #00f2fe); }
+    .accent-working { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+
+    @media (max-width: 500px) {
+      .buttons-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Research Speed Dating</h1>
+  <p class="subtitle">Click a category to explore questions</p>
+
+  <div class="buttons-grid">
+    <button class="category-btn btn-formal" onclick="show('formal', this)">
+      <span class="icon">🎓</span>
+      Formal Background
+    </button>
+    <button class="category-btn btn-social" onclick="show('social', this)">
+      <span class="icon">🤝</span>
+      Getting to Know Each Other
+    </button>
+    <button class="category-btn btn-nerdy" onclick="show('nerdy', this)">
+      <span class="icon">🔬</span>
+      Nerdy Questions
+    </button>
+    <button class="category-btn btn-working" onclick="show('working', this)">
+      <span class="icon">🗓️</span>
+      Working Style
+    </button>
+  </div>
+
+  <!-- Formal Background -->
+  <div class="cards-container" id="formal">
+    <div class="section-title">🎓 Formal Background</div>
+    <div class="cards-grid" id="formal-grid"></div>
+  </div>
+
+  <!-- Getting to Know Each Other -->
+  <div class="cards-container" id="social">
+    <div class="section-title">🤝 Getting to Know Each Other</div>
+    <div class="cards-grid" id="social-grid"></div>
+  </div>
+
+  <!-- Nerdy Questions -->
+  <div class="cards-container" id="nerdy">
+    <div class="section-title">🔬 Nerdy Questions</div>
+    <div class="cards-grid" id="nerdy-grid"></div>
+  </div>
+
+  <!-- Working Style -->
+  <div class="cards-container" id="working">
+    <div class="section-title">🗓️ Working Style</div>
+    <div class="cards-grid" id="working-grid"></div>
+  </div>
+
+  <script>
+    const data = {
+      formal: {
+        accent: 'accent-formal',
+        questions: [
+          "What was your formal education in?",
+          "What background do you identify with by training?",
+          "What expertise do you want to build in the future?"
+        ]
+      },
+      social: {
+        accent: 'accent-social',
+        questions: [
+          "A favourite project you were leading (or considerably contributing to)?",
+          "A project you hated the most?",
+          "Your most valuable research lesson?",
+          "One silly thing you did in research?",
+          "A research-related event that made you cry — of joy or happiness?"
+        ]
+      },
+      nerdy: {
+        accent: 'accent-nerdy',
+        questions: [
+          "What are your favourite research methods?",
+          "What methods do you think you are good at, and what methods would you like to learn?",
+          "What are your future research interests? Do you have a long-term research agenda?",
+          "Do you have a research-related book to recommend?",
+          "Is there a particular researcher whose work you admire, or one who has considerably influenced your own work?"
+        ]
+      },
+      working: {
+        accent: 'accent-working',
+        questions: [
+          "Do you have a work routine?",
+          "How does a typical research day look for you?",
+          "What is your preferred communication style? Are you an email person or a meeting person?",
+          "Early bird or night owl?",
+          "Are you a work-from-home or work-from-office kind of person?",
+          "What is your ideal research partner like?",
+          "Red flags in a collaborator? (e.g., uncomfortable with quantitative methods, no social sciences background, not punctual…)",
+          "Green flags in a collaborator? (e.g., responds quickly to emails, expert in experiments…)"
+        ]
+      }
+    };
+
+    // Build cards on load
+    for (const [category, { accent, questions }] of Object.entries(data)) {
+      const grid = document.getElementById(`${category}-grid`);
+      questions.forEach((q, i) => {
+        grid.innerHTML += `
+          <div class="card" style="animation-delay: ${i * 0.06}s">
+            <span class="card-number">Question ${i + 1}</span>
+            <p class="card-question">${q}</p>
+            <div class="card-accent ${accent}"></div>
+          </div>`;
+      });
+    }
+
+    let activeBtn = null;
+
+    function show(category, btn) {
+      // Hide all sections
+      document.querySelectorAll('.cards-container').forEach(el => el.classList.remove('visible'));
+
+      // Deactivate all buttons
+      document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+
+      // If clicking the already-active button, just collapse
+      if (activeBtn === btn) {
+        activeBtn = null;
+        return;
+      }
+
+      // Show selected section and mark button active
+      document.getElementById(category).classList.add('visible');
+      btn.classList.add('active');
+      activeBtn = btn;
+
+      // Smooth scroll to cards
+      document.getElementById(category).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+
+</body>
+</html>
